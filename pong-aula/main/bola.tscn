@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3 uid="uid://cy47rxa6ylvlj"]
+
+[ext_resource type="Script" uid="uid://vagvxpcbga61" path="res://main/bola.gd" id="1_08rin"]
+[ext_resource type="Texture2D" uid="uid://k7e1udxep3im" path="res://main/sprites/bola.png" id="1_afutf"]
+[ext_resource type="Script" uid="uid://cj4ameiwnhsfk" path="res://main/collision_shape_2d.gd" id="3_05jam"]
+[ext_resource type="AudioStream" uid="uid://cprssrsbrlpls" path="res://main/audio_colisao/Hit13.wav" id="4_05jam"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tvjg7"]
+
+[node name="bola" type="Area2D"]
+script = ExtResource("1_08rin")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_afutf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tvjg7")
+script = ExtResource("3_05jam")
+
+[node name="Hit13" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_05jam")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

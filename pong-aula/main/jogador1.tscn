@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://7o6m8qtddih5"]
+
+[ext_resource type="Texture2D" uid="uid://cnd8m558soi3t" path="res://main/sprites/jogador.png.png" id="1_e2kcv"]
+[ext_resource type="Script" uid="uid://77wgu8gtwuos" path="res://main/jogador_1.gd" id="1_g4x70"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4x70"]
+size = Vector2(18.5, 129)
+
+[node name="jogador" type="StaticBody2D" groups=["jogadores"]]
+script = ExtResource("1_g4x70")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_e2kcv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.25, 0.5)
+shape = SubResource("RectangleShape2D_g4x70")

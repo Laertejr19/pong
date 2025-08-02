@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://blv4tkkoy6yri"]
+
+[ext_resource type="Script" uid="uid://d0uflp3h1xdnt" path="res://main/node_2d.gd" id="1_c54gq"]
+[ext_resource type="Texture2D" uid="uid://ddnilcx6pmjh4" path="res://main/sprites/campo-roxo.png" id="1_gt13d"]
+[ext_resource type="Texture2D" uid="uid://86a8vjat6u2n" path="res://main/sprites/linha-meio.png" id="2_jbqtc"]
+[ext_resource type="PackedScene" uid="uid://7o6m8qtddih5" path="res://main/jogador1.tscn" id="4_3h0wm"]
+[ext_resource type="PackedScene" uid="uid://cy47rxa6ylvlj" path="res://main/bola.tscn" id="5_bmvpc"]
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_c54gq")
+jogador1 = true
+
+[node name="campo" type="Sprite2D" parent="."]
+
+[node name="Linha meio" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_gt13d")
+
+[node name="Linha-meio" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(0.5, 5.6)
+texture = ExtResource("2_jbqtc")
+
+[node name="jogador" parent="." instance=ExtResource("4_3h0wm")]
+position = Vector2(20, 360)
+jogador1 = true
+
+[node name="jogador2" parent="." instance=ExtResource("4_3h0wm")]
+position = Vector2(1260, 360)
+
+[node name="bola" parent="." instance=ExtResource("5_bmvpc")]
