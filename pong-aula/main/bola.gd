@@ -32,9 +32,11 @@ func movimentar_bola(delta: float) -> void:
 	
 func colidir_com_paredes() -> void:
 	if(position.y >= y_maximo or position.y <= y_minimo):
-		nova_direcao.y *= -1
+		if(position.x >= 0 and position.x <= 1280):
+				nova_direcao.y *= -1
 	$Hit13.play()
 
 
 func _on_body_entered(body: Node2D) -> void:
-	nova_direcao.x *= -1
+		nova_direcao.x *= -1
+		$Pickup26.play()
